@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <Version>1.5.0</Version>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>QuickResearchTrainerApp</AssemblyName>
+    <RootNamespace>QuickResearchTrainerApp</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\QuickResearchTrainer\bin\Release\net48\QuickResearchTrainer.dll" LogicalName="QuickResearchTrainer.dll" />
+    <EmbeddedResource Include="..\QuickResearchTrainer\manifest.json" LogicalName="QuickResearchTrainer.manifest.json" />
+  </ItemGroup>
+</Project>

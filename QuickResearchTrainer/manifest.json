@@ -1,0 +1,7 @@
+{
+  "id": "QuickResearchTrainer",
+  "version": "1.5.0",
+  "display_name": "Quick Research Trainer",
+  "primary_dlls": [ "QuickResearchTrainer.dll" ],
+  "non_locking_dll_load": true
+}

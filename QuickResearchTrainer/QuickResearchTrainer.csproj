@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <Version>1.5.0</Version>
+    <OutputType>Library</OutputType>
+    <AssemblyName>QuickResearchTrainer</AssemblyName>
+    <RootNamespace>QuickResearchTrainer</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <DeployToModsFolder>false</DeployToModsFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Mafi" />
+    <Reference Include="Mafi.Base" />
+    <Reference Include="Mafi.Core" />
+    <Reference Include="Mafi.Unity" />
+    <Reference Include="UnityEngine.CoreModule" />
+    <Reference Include="UnityEngine.InputLegacyModule" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Update="Mafi">
+      <HintPath>$(COI_ROOT)\Captain of Industry_Data\Managed\Mafi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Update="Mafi.Base">
+      <HintPath>$(COI_ROOT)\Captain of Industry_Data\Managed\Mafi.Base.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Update="Mafi.Core">
+      <HintPath>$(COI_ROOT)\Captain of Industry_Data\Managed\Mafi.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Update="Mafi.Unity">
+      <HintPath>$(COI_ROOT)\Captain of Industry_Data\Managed\Mafi.Unity.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Update="UnityEngine.CoreModule">
+      <HintPath>$(COI_ROOT)\Captain of Industry_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Update="UnityEngine.InputLegacyModule">
+      <HintPath>$(COI_ROOT)\Captain of Industry_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <None Include="manifest.json" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+
+  <Target Name="CheckGameInstall" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(COI_ROOT)\Captain of Industry_Data\Managed\Mafi.Core.dll')"
+           Text="COI_ROOT must point to the Captain of Industry install folder. Set the COI_ROOT build property to your game install folder" />
+  </Target>
+</Project>
