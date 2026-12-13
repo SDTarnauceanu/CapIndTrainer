@@ -1,0 +1,51 @@
+name: Publish verified timestamped trainer release
+on:
+  push:
+    branches: ['release/initial-import']
+    paths: ['.github/workflows/timestamp-release.yml']
+permissions:
+  contents: write
+concurrency:
+  group: capind-initial-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_COMMIT: 364fddea7cf6897dd1c72cedd81eb48ecb022ffe
+    steps:
+      - name: Restore and verify the reviewed executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          for part in {00..10}; do
+            gh api "repos/$GH_REPO/contents/release-assets/part-$part.xzpart?ref=$GITHUB_SHA" --jq .content | base64 --decode >> trainer.xz
+          done
+          xz -dc trainer.xz > QuickResearchTrainerApp-1.5.0.exe
+          printf '%s  %s\n' '3300da95878e4c2aca1e03c7293c4364a9c96b2e278c7227ad203cf0371879ed' 'QuickResearchTrainerApp-1.5.0.exe' > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+      - name: Create release using current Detroit time
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'NOTES'
+          Initial GitHub release of Quick Research Trainer, internal build 1.5.0.
+
+          **Target game:** Captain of Industry v0.8.8d, Steam build 26535502, Windows x64. The bridge checks the loaded core assembly SHA-256 and refuses unsupported builds.
+
+          Features: finish current research (may enable Sandbox mode), add 100 to stocked products, add a selected product and freeze Unity at a chosen value.
+
+          Download the executable, choose Install / Update Game Bridge, restart the game and enable the mod for your save. Use a backup save.
+
+          **Validation:** Source and prebuilt executable were imported from the supplied project archive. The executable matches the supplied SHA-256 checksum. No fresh compilation or live in-game test was performed. This is a prerelease for testing, not a claim of full runtime compatibility.
+
+          The tag and release title use YYYYMMDD.HHMM in America/Detroit time.
+          NOTES
+          TAG="$(TZ=America/Detroit date +%Y%m%d.%H%M)"
+          gh release create "$TAG" QuickResearchTrainerApp-1.5.0.exe SHA256SUMS.txt --target "$SOURCE_COMMIT" --title "$TAG" --prerelease --latest=false --notes-file release-notes.md
+          mkdir verified-downloads
+          gh release download "$TAG" --dir verified-downloads
+          (cd verified-downloads && sha256sum --check SHA256SUMS.txt)
